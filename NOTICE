@@ -1,0 +1,8 @@
+snu_taxi_offline_route
+Copyright 2026 SNU-Tak
+
+This repository is based on INRoL-HSB/carla_offline_route_mockup (a private
+repository of the INRoL lab, licensed MIT in its package manifests) and was
+modified for the SNU Taxi project: renamed packages (snu_taxi_offline_map,
+snu_taxi_route_planner), the SNU campus maps (snu_upper_eng_v1, *_sp with
+shoulder / parking lanes), and removed lab-specific layers and tools.

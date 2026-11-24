@@ -9,7 +9,7 @@
     with export_offline_map.py; the library itself is source-agnostic.
   </description>
   <maintainer email="41465092+junhakim308@users.noreply.github.com">junhakim308</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <author email="41465092+junhakim308@users.noreply.github.com">junhakim308</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

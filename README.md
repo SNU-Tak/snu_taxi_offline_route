@@ -79,3 +79,9 @@ ros2 run snu_taxi_offline_map inspect_map_point.py MAP --query 110.8 -19.0
 - `--show`: 클릭한 지점의 nearest lane id, 거리, yaw, 그대로 쓸 수 있는 `spawn_x/spawn_y/spawn_yaw`
   launch 인자와 `goal_request` publish 명령을 출력합니다.
 - `--output <path>`: 지도를 이미지로 저장(`--labels`로 lane id 표시).
+
+## 출처·라이선스
+
+INRoL 연구실의 `INRoL-HSB/carla_offline_route_mockup`(비공개)을 가져와 SNU Taxi 프로젝트에 맞게 수정해
+사용했습니다. 패키지 이름을 바꾸고 SNU 캠퍼스 지도를 넣었으며, 연구실 전용 레이어와 도구는 뺐습니다.
+라이선스는 Apache-2.0입니다([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
