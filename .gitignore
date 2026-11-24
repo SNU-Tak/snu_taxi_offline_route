@@ -1,0 +1,7 @@
+.*
+!.gitignore
+!.clang-format
+
+**/__pycache__/
+
+**/*.svg

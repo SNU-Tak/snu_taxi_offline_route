@@ -1,0 +1,10 @@
+tool: snu_taxi_offline_route/snu_taxi_offline_map/scripts/export_offline_map.py
+exported_at: '2026-11-18T19:21:29+09:00'
+carla_build: unknown
+town: (live world)
+waypoint_resolution_m: 2.0
+include_lane_types:
+- Driving
+- Shoulder
+- Parking
+lanes: 61

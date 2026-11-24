@@ -1,0 +1,9 @@
+tool: snu_taxi_offline_route/snu_taxi_offline_map/scripts/export_offline_map.py
+exported_at: '2026-11-17T15:06:12+09:00'
+carla_build: carla-source_editor_game (snu_eng_upper, road13 two-way + centre line,
+  2026-11-17)
+town: (live world)
+waypoint_resolution_m: 2.0
+include_lane_types:
+- Driving
+lanes: 51

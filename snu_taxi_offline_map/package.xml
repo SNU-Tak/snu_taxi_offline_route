@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>snu_taxi_offline_map</name>
+  <version>0.1.0</version>
+  <description>
+    Offline map asset library: the OfflineMap data model (lanes, named goals)
+    and its YAML loader, used by route_planner. Assets are exported from CARLA
+    with export_offline_map.py; the library itself is source-agnostic.
+  </description>
+  <maintainer email="41465092+junhakim308@users.noreply.github.com">junhakim308</maintainer>
+  <license>MIT</license>
+  <author email="41465092+junhakim308@users.noreply.github.com">junhakim308</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>yaml-cpp</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
