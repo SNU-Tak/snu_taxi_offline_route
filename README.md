@@ -6,7 +6,7 @@ SNU Taxi 스택의 오프라인 지도와 전역 경로 계획입니다. CARLA�
 ## Packages
 
 - `snu_taxi_offline_map/`: `OfflineMap` 데이터 구조(lane, named goal)와 YAML loader, 지도 도구
-  (lane 추출, 그림, 좌표 확인), 지도 데이터 `assets/<map>/`.
+  (그림, 좌표 확인), 지도 데이터 `assets/<map>/`.
 - `snu_taxi_route_planner/`: ROS 2 노드 `route_planner_node`. offline map + ego odometry + goal request
   → `/perception/<ego>/route/{center,left,right,...}`, 지도 lane marker. RViz 2D Goal Pose용
   `rviz_goal_adapter.py`도 이 패키지에 있습니다.
@@ -14,7 +14,8 @@ SNU Taxi 스택의 오프라인 지도와 전역 경로 계획입니다. CARLA�
 ## 지도 폴더
 
 지도는 `snu_taxi_offline_map/assets/<map>/`에 있고 `share/snu_taxi_offline_map/assets`로 설치됩니다.
-둘 다 CARLA level `snu_eng_upper`에서 뽑았습니다.
+둘 다 CARLA level `snu_eng_upper`에서 미리 뽑아 둔 것이고, 스택 실행과 평가 재현에는 이 지도만 있으면 됩니다.
+lane 추출 도구는 이 저장소에 포함하지 않습니다(추출 당시 기록은 `lanes/metadata.yaml`).
 
 | 폴더 | 내용 | 쓰는 곳 |
 |---|---|---|
@@ -35,24 +36,6 @@ SNU Taxi 스택의 오프라인 지도와 전역 경로 계획입니다. CARLA�
 ## Scripts
 
 명령은 workspace root 기준입니다. `MAP`은 `snu_taxi_offline_map/assets/` 아래 지도 폴더 이름 또는 경로입니다.
-
-### CARLA → lane 추출
-
-해당 CARLA 빌드를 띄우고 지도가 로드된 상태에서 실행합니다(`carla` python 패키지는 user
-site-packages 또는 `CARLA_ROOT`에서 찾음). CARLA 패키지나 지도를 바꾸면 lane을 다시 뽑아야 합니다.
-
-```bash
-CARLA_ROOT=<CARLA 패키지> ros2 run snu_taxi_offline_map export_offline_map.py \
-    --map-dir src/snu_taxi_offline_route/snu_taxi_offline_map/assets/MAP
-```
-
-- 출력: `MAP/lanes/graph.yaml`, `MAP/lanes/metadata.yaml`.
-- Shoulder·Parking 차선까지 넣으려면 `--config snu_taxi_offline_map/config/map_export_shoulder_parking.yaml`
-  (`generate_waypoints()`는 Driving만 돌려주므로 OpenDRIVE에서 `get_waypoint_xodr`로 뽑습니다. `--xodr`로
-  xodr 파일을 직접 줄 수도 있습니다).
-- 설정: `snu_taxi_offline_map/config/map_export.yaml`(`--config`로 변경). `carla.town`이 비어 있으면 지금 로드된
-  world에서 뽑습니다. 에디터 PIE 지도(`snu_eng_upper`)는 `load_world`가 안 되므로 비워 둡니다.
-- `MAP/goals/named.yaml`이 있으면 `entry_lane_id`가 추출된 lane에 있는지 검사합니다.
 
 ### 지도 그림
 
