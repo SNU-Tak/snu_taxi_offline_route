@@ -32,12 +32,7 @@ install(
   DESTINATION share/${PROJECT_NAME}/assets)
 
 install(
-  DIRECTORY config/
-  DESTINATION share/${PROJECT_NAME}/config)
-
-install(
   PROGRAMS
-    scripts/export_offline_map.py
     scripts/inspect_map_point.py
     scripts/visualize_offline_map.py
   DESTINATION lib/${PROJECT_NAME})
